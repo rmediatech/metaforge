@@ -1,7 +1,7 @@
 # 🖼️ MetaForge
 
 [![CI](https://github.com/rmediatech/metaforge/actions/workflows/ci.yml/badge.svg)](https://github.com/rmediatech/metaforge/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-v0.3.0-brightgreen.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v0.4.0-brightgreen.svg)](CHANGELOG.md)
 [![Release](https://img.shields.io/badge/Release-v0.3.0-green.svg)](https://github.com/rmediatech/metaforge/releases/tag/v0.3.0)
 [![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20macOS-blue.svg)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
