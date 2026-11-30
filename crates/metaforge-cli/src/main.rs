@@ -12,6 +12,7 @@ use commands::{
 use std::process::ExitCode;
 
 fn main() -> ExitCode {
+    let timer = sovereign_telemetry::ExecutionTimer::start();
     let cli = Cli::parse();
 
     let result = match cli.command {
@@ -39,11 +40,26 @@ fn main() -> ExitCode {
         }
     };
 
-    match result {
-        Ok(_) => ExitCode::SUCCESS,
+    let (sev, code, exit_code) = match result {
+        Ok(_) => (sovereign_telemetry::Severity::Info, Some(0), ExitCode::SUCCESS),
         Err(err) => {
             eprintln!("\n❌ Error: {}\n", err);
-            ExitCode::FAILURE
+            (sovereign_telemetry::Severity::Error, Some(1), ExitCode::FAILURE)
         }
+    };
+    if let Ok(sst) = sovereign_telemetry::TelemetryEngine::open("metaforge_telemetry.db", None, 256) {
+        let ev = sovereign_telemetry::TelemetryEvent::new(
+            "metaforge",
+            "exif.cli",
+            "local",
+            "metaforge-cli",
+            "exec",
+            "metaforge cli",
+            sev,
+            sovereign_telemetry::RetentionTier::Ephemeral,
+        )
+        .with_timing(code, timer.elapsed_nanos());
+        sst.record(ev);
     }
+    exit_code
 }
