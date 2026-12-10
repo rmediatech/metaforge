@@ -220,7 +220,7 @@ if [ "${BASH_SOURCE[0]}" = "$0" ]; then
 
     test_case "Email (valid)" "analyst@rmediatech.com" "$REGEX_EMAIL" 0
     test_case "Email (invalid)" "bad-email@" "$REGEX_EMAIL" 1
-    test_case "IPv4 (valid)" "192.168.1.160" "$REGEX_IPV4" 0
+    test_case "IPv4 (valid)" "192.0.2.10" "$REGEX_IPV4" 0
     test_case "IPv4 (invalid)" "256.0.0.1" "$REGEX_IPV4" 1
     test_case "MAC (colon)" "04:EA:56:9D:4F:CC" "$REGEX_MAC" 0
     test_case "MAC (cisco dot)" "04ea.569d.4fcc" "$REGEX_MAC" 0
