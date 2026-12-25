@@ -199,3 +199,6 @@ MetaForge includes 22 dedicated adversarial self-attack tests asserting resilien
 
 ## ⚖️ License
 Distributed under the MIT License.
+
+---
+Part of the **[RMediaTech](https://rmediatech.com)** sovereign engineering ecosystem — flat-rate real-time voice & video infrastructure ([Pricing](https://rmediatech.com/#pricing)) and dedicated single-tenant servers ([Inquire](https://rmediatech.com/#dedicated-node-inquiry)).
